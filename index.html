@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ef">
+  <meta name="description" content="Explorez une galerie de plantes : photos, noms français et noms latins.">
+  <title>Herbier — Galerie de plantes</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <style>
+    :root{color-scheme:light;--ink:#20352b;--muted:#758078;--green:#466a50;--pale:#eaf0e5;--paper:#fbfcf8;--line:#e6e9e1}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.04em;font-size:21px}.logo{width:37px;height:37px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:20px}
+    .nav-note{font-size:13px;color:var(--muted)}.hero{padding:68px 0 42px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.eyebrow:before{content:"";width:20px;height:1px;background:#94aa8f}
+    h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.045em;font-size:clamp(42px,6vw,68px);line-height:1.04;margin:17px 0 15px}.hero p{color:var(--muted);max-width:530px;margin:0 auto;font-size:16px;line-height:1.7}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 25px;flex-wrap:wrap}.search{position:relative;flex:1;min-width:240px;max-width:390px}.search input{width:100%;height:46px;padding:0 16px 0 43px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);font:inherit;outline:none}.search input:focus{border-color:#9bb39b;box-shadow:0 0 0 3px #eaf0e5}.search span{position:absolute;left:15px;top:12px;color:#859087}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;color:#657168;padding:10px 15px;border-radius:999px;font:600 13px inherit;cursor:pointer}.filter:hover,.filter.active{background:var(--green);border-color:var(--green);color:white}
+    .count{font-size:13px;color:var(--muted);margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:70px}.card{overflow:hidden;background:white;border:1px solid var(--line);border-radius:16px;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #263b2b12}.photo{height:230px;position:relative;background:#e8eee5;overflow:hidden}.photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s}.card:hover .photo img{transform:scale(1.04)}.tag{position:absolute;left:13px;top:13px;padding:6px 10px;border-radius:99px;background:#ffffffdf;color:#38513f;font-size:11px;font-weight:700}.details{padding:17px 18px 19px}.details h2{font:500 22px Georgia,"Times New Roman",serif;margin:0 0 5px}.latin{font:italic 14px Georgia,"Times New Roman",serif;color:#79847b}.divider{height:1px;background:#eff0ec;margin:15px 0 12px}.description{font-size:13px;line-height:1.55;color:#68746b;margin:0}.empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:var(--muted)}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:12px}footer a{color:inherit}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.photo{height:200px}.hero{padding-top:52px}}
+    @media(max-width:540px){.wrap{width:min(100% - 28px,1160px)}.topbar{height:68px}.nav-note{display:none}.hero{padding:43px 0 28px}.hero p{font-size:14px}.toolbar{margin-top:12px}.search{max-width:none}.filters{width:100%;overflow:auto;flex-wrap:nowrap;padding-bottom:3px}.filter{white-space:nowrap}.grid{grid-template-columns:1fr;gap:14px}.photo{height:235px}.details{padding:15px 16px 17px}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="Herbier, accueil" style="color:inherit;text-decoration:none"><span class="logo" aria-hidden="true">🌿</span> herbier</a>
+    <span class="nav-note">Une petite promenade botanique</span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Le monde végétal en images</span>
+      <h1>La nature a<br>tant à raconter.</h1>
+      <p>Parcourez notre galerie de plantes, découvrez leurs noms français et latins, et laissez-vous inspirer par leur beauté.</p>
+    </section>
+    <section aria-label="Galerie de plantes">
+      <div class="toolbar">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher une plante…" aria-label="Rechercher une plante par son nom"></label>
+        <div class="filters" aria-label="Filtrer par catégorie">
+          <button class="filter active" data-filter="all" type="button">Tout voir</button>
+          <button class="filter" data-filter="fleurs" type="button">Fleurs</button>
+          <button class="filter" data-filter="arbres" type="button">Arbres</button>
+          <button class="filter" data-filter="interieur" type="button">Plantes d’intérieur</button>
+        </div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="gallery"></div>
+    </section>
+  </main>
+  <footer>Fait avec soin pour les amoureux des plantes · Photos via <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a></footer>
+  <script>
+    const plants = [
+      {fr:"Monstera", latin:"Monstera deliciosa", category:"interieur", label:"Plante d’intérieur", note:"Ses grandes feuilles découpées en font une incontournable des intérieurs.", image:"photo-1497250681960-ef046c08a56e"},
+      {fr:"Pivoine", latin:"Paeonia", category:"fleurs", label:"Fleur", note:"Généreuse et parfumée, elle fleurit au retour des beaux jours.", image:"photo-1490750967868-88aa4486c946"},
+      {fr:"Figuier lyre", latin:"Ficus lyrata", category:"interieur", label:"Plante d’intérieur", note:"Un feuillage sculptural qui apporte une belle présence à la pièce.", image:"photo-1501004318641-b39e6451bec6"},
+      {fr:"Tournesol", latin:"Helianthus annuus", category:"fleurs", label:"Fleur", note:"Cette grande fleur lumineuse suit le soleil et attire les pollinisateurs.", image:"photo-1470252649378-9c29740c9fa8"},
+      {fr:"Olivier", latin:"Olea europaea", category:"arbres", label:"Arbre", note:"Arbre emblématique du bassin méditerranéen, au feuillage argenté.", image:"photo-1472396961693-142e6e269027"},
+      {fr:"Lavande", latin:"Lavandula angustifolia", category:"fleurs", label:"Fleur", note:"Ses épis violets et son parfum évoquent les jardins du Sud.", image:"photo-1499002238440-d264edd596ec"},
+      {fr:"Cactus raquette", latin:"Opuntia ficus-indica", category:"interieur", label:"Plante d’intérieur", note:"Un cactus graphique adapté aux emplacements très ensoleillés.", image:"photo-1459411552884-841db9b3cc2a"},
+      {fr:"Érable du Japon", latin:"Acer palmatum", category:"arbres", label:"Arbre", note:"Ses feuilles finement découpées se parent de couleurs flamboyantes.", image:"photo-1476231682828-37e571bc172f"},
+      {fr:"Orchidée papillon", latin:"Phalaenopsis", category:"fleurs", label:"Fleur", note:"Une floraison élégante qui peut durer plusieurs semaines.", image:"photo-1508610048659-a06b669e3321"},
+      {fr:"Pothos", latin:"Epipremnum aureum", category:"interieur", label:"Plante d’intérieur", note:"Facile à vivre, il est apprécié pour ses longues tiges retombantes.", image:"photo-1509423350716-97f9360b4e09"},
+      {fr:"Coquelicot", latin:"Papaver rhoeas", category:"fleurs", label:"Fleur", note:"Sa corolle rouge fragile colore les champs et les prairies au printemps.", image:"photo-1494625927555-6ec4433b1571"},
+      {fr:"Fougère de Boston", latin:"Nephrolepis exaltata", category:"interieur", label:"Plante d’intérieur", note:"Son feuillage léger et abondant apporte une touche de fraîcheur.", image:"photo-1518531933037-91b2f5f229cc"}
+    ];
+    const gallery=document.querySelector('#gallery'), search=document.querySelector('#search'), count=document.querySelector('#count');
+    let active='all';
+    function render(){
+      const term=search.value.trim().toLocaleLowerCase('fr');
+      const shown=plants.filter(p=>(active==='all'||p.category===active)&&(`${p.fr} ${p.latin} ${p.label}`.toLocaleLowerCase('fr').includes(term)));
+      count.textContent=`${shown.length} plante${shown.length===1?'':'s'} à découvrir`;
+      gallery.innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="photo"><img src="https://images.unsplash.com/${p.image}?auto=format&fit=crop&w=900&q=80" alt="Photo de ${p.fr}" loading="lazy"><span class="tag">${p.label}</span></div><div class="details"><h2>${p.fr}</h2><div class="latin">${p.latin}</div><div class="divider"></div><p class="description">${p.note}</p></div></article>`).join(''):'<p class="empty">Aucune plante ne correspond à votre recherche. Essayez un autre nom.</p>';
+    }
+    document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');button.classList.add('active');active=button.dataset.filter;render()}));
+    search.addEventListener('input',render);render();
+  </script>
+</body>
+</html>
