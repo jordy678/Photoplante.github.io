@@ -3,75 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7ef">
-  <meta name="description" content="Explorez une galerie de plantes : photos, noms français et noms latins.">
-  <title>Herbier — Galerie de plantes</title>
+  <meta name="theme-color" content="#274e36">
+  <meta name="description" content="Galerie de plantes avec leurs noms français et latins">
+  <title>Photoplante — Galerie botanique</title>
   <link rel="preconnect" href="https://images.unsplash.com">
   <style>
-    :root{color-scheme:light;--ink:#20352b;--muted:#758078;--green:#466a50;--pale:#eaf0e5;--paper:#fbfcf8;--line:#e6e9e1}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.04em;font-size:21px}.logo{width:37px;height:37px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:20px}
-    .nav-note{font-size:13px;color:var(--muted)}.hero{padding:68px 0 42px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.eyebrow:before{content:"";width:20px;height:1px;background:#94aa8f}
-    h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.045em;font-size:clamp(42px,6vw,68px);line-height:1.04;margin:17px 0 15px}.hero p{color:var(--muted);max-width:530px;margin:0 auto;font-size:16px;line-height:1.7}
-    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 25px;flex-wrap:wrap}.search{position:relative;flex:1;min-width:240px;max-width:390px}.search input{width:100%;height:46px;padding:0 16px 0 43px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);font:inherit;outline:none}.search input:focus{border-color:#9bb39b;box-shadow:0 0 0 3px #eaf0e5}.search span{position:absolute;left:15px;top:12px;color:#859087}
-    .filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;color:#657168;padding:10px 15px;border-radius:999px;font:600 13px inherit;cursor:pointer}.filter:hover,.filter.active{background:var(--green);border-color:var(--green);color:white}
-    .count{font-size:13px;color:var(--muted);margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:70px}.card{overflow:hidden;background:white;border:1px solid var(--line);border-radius:16px;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #263b2b12}.photo{height:230px;position:relative;background:#e8eee5;overflow:hidden}.photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s}.card:hover .photo img{transform:scale(1.04)}.tag{position:absolute;left:13px;top:13px;padding:6px 10px;border-radius:99px;background:#ffffffdf;color:#38513f;font-size:11px;font-weight:700}.details{padding:17px 18px 19px}.details h2{font:500 22px Georgia,"Times New Roman",serif;margin:0 0 5px}.latin{font:italic 14px Georgia,"Times New Roman",serif;color:#79847b}.divider{height:1px;background:#eff0ec;margin:15px 0 12px}.description{font-size:13px;line-height:1.55;color:#68746b;margin:0}.empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:var(--muted)}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:12px}footer a{color:inherit}
-    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.photo{height:200px}.hero{padding-top:52px}}
-    @media(max-width:540px){.wrap{width:min(100% - 28px,1160px)}.topbar{height:68px}.nav-note{display:none}.hero{padding:43px 0 28px}.hero p{font-size:14px}.toolbar{margin-top:12px}.search{max-width:none}.filters{width:100%;overflow:auto;flex-wrap:nowrap;padding-bottom:3px}.filter{white-space:nowrap}.grid{grid-template-columns:1fr;gap:14px}.photo{height:235px}.details{padding:15px 16px 17px}}
+    :root { --forest:#173f29; --green:#2f5f40; --cream:#f5f7ef; --ink:#183124; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background:linear-gradient(145deg, #315e43 0%, #1f4d32 55%, #173827 100%); }
+    .wrap { width:min(1160px, calc(100% - 40px)); margin:auto; }
+    header { min-height:78px; display:flex; align-items:center; justify-content:space-between; color:white; border-bottom:1px solid rgba(255,255,255,.16); }
+    .brand { display:flex; align-items:center; gap:10px; color:white; text-decoration:none; font-weight:800; letter-spacing:-.03em; font-size:21px; }
+    .brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.13); }
+    .subtitle { font-size:13px; opacity:.78; }
+    .hero { padding:54px 0 38px; text-align:center; color:white; }
+    .eyebrow { display:inline-block; border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:8px 13px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { margin:18px 0 12px; font-family:Georgia, "Times New Roman", serif; font-size:clamp(42px,7vw,72px); line-height:.95; font-weight:500; letter-spacing:-.05em; }
+    .hero p { max-width:590px; margin:0 auto; color:rgba(255,255,255,.78); line-height:1.7; }
+    .gallery-panel { background:var(--cream); border-radius:28px 28px 0 0; min-height:500px; padding:26px 28px 70px; box-shadow:0 -12px 40px rgba(9,35,21,.12); }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+    .search { position:relative; width:min(360px,100%); }
+    .search span { position:absolute; left:14px; top:50%; transform:translateY(-52%); color:#718076; }
+    .search input { width:100%; height:44px; border:1px solid #dfe6dc; border-radius:999px; background:white; padding:0 16px 0 40px; outline:none; color:var(--ink); }
+    .search input:focus { border-color:#71917b; box-shadow:0 0 0 3px rgba(113,145,123,.14); }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; }
+    .filter { border:1px solid #dfe6dc; background:white; color:#607067; border-radius:999px; padding:10px 14px; cursor:pointer; font-weight:700; }
+    .filter.active { color:white; background:var(--green); border-color:var(--green); }
+    .count { margin:0 0 14px; color:#718076; font-size:13px; }
+    .grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; }
+    .card { overflow:hidden; border:1px solid #e1e7dd; border-radius:18px; background:white; transition:transform .2s, box-shadow .2s; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 14px 28px rgba(33,70,47,.10); }
+    .photo { position:relative; height:260px; border:0; width:100%; padding:0; display:block; overflow:hidden; background:#dfe8dc; cursor:zoom-in; }
+    .photo img { width:100%; height:100%; object-fit:cover; transition:transform .45s; }
+    .card:hover .photo img { transform:scale(1.025); }
+    .photo::after { content:"Voir d'autres photos"; position:absolute; right:12px; bottom:12px; padding:8px 10px; border-radius:999px; background:rgba(23,63,41,.82); color:white; font-size:11px; font-weight:700; }
+    .card-body { padding:17px 18px 19px; }
+    .category { color:#6e826f; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    h2 { margin:6px 0 2px; font-family:Georgia, "Times New Roman", serif; font-size:25px; }
+    .latin { margin:0 0 10px; color:#4d7459; font-style:italic; }
+    .note { margin:0; color:#69766f; line-height:1.5; font-size:14px; }
+    footer { background:var(--cream); text-align:center; padding:22px; color:#718076; font-size:13px; }
+    footer a { color:var(--green); }
+    .modal { position:fixed; inset:0; z-index:20; display:none; place-items:center; background:rgba(10,31,19,.86); padding:24px; }
+    .modal.open { display:grid; }
+    .modal-dialog { position:relative; width:min(980px, 100%); }
+    .modal img { width:100%; max-height:78vh; display:block; object-fit:contain; border-radius:16px; background:#101a13; }
+    .close, .prev, .next { position:absolute; border:0; border-radius:50%; width:46px; height:46px; display:grid; place-items:center; background:rgba(255,255,255,.94); color:#173f29; font-size:24px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.18); }
+    .close { right:0; top:-58px; }
+    .prev { left:-58px; top:50%; transform:translateY(-50%); }
+    .next { right:-58px; top:50%; transform:translateY(-50%); }
+    .modal-caption { text-align:center; color:white; margin-top:12px; font-weight:700; }
+    @media (max-width:900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .prev { left:8px; } .next { right:8px; } }
+    @media (max-width:540px) { .wrap { width:min(100% - 28px,1160px); } .subtitle { display:none; } header { min-height:68px; } .hero { padding:38px 0 30px; } .gallery-panel { border-radius:22px 22px 0 0; padding:18px 14px 50px; } .grid { grid-template-columns:1fr; } .photo { height:230px; } .search { width:100%; } .modal { padding:50px 12px 24px; } .close { top:-44px; } }
   </style>
 </head>
 <body>
-  <header class="wrap topbar">
-    <a class="brand" href="#" aria-label="Herbier, accueil" style="color:inherit;text-decoration:none"><span class="logo" aria-hidden="true">🌿</span> herbier</a>
-    <span class="nav-note">Une petite promenade botanique</span>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="Photoplante, accueil"><span class="brand-mark" aria-hidden="true">🌿</span> photoplante</a>
+    <span class="subtitle">Une promenade botanique</span>
   </header>
-  <main class="wrap">
-    <section class="hero">
-      <span class="eyebrow">Le monde végétal en images</span>
-      <h1>La nature a<br>tant à raconter.</h1>
-      <p>Parcourez notre galerie de plantes, découvrez leurs noms français et latins, et laissez-vous inspirer par leur beauté.</p>
+  <main>
+    <section class="hero wrap">
+      <span class="eyebrow">Galerie botanique</span>
+      <h1>La nature<br>en couleurs.</h1>
+      <p>Découvrez des plantes, leurs noms français et latins. Cliquez sur une photographie pour parcourir d'autres vues.</p>
     </section>
-    <section aria-label="Galerie de plantes">
+    <section class="wrap gallery-panel" aria-label="Galerie de plantes">
       <div class="toolbar">
-        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher une plante…" aria-label="Rechercher une plante par son nom"></label>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher une plante…" aria-label="Rechercher une plante"></label>
         <div class="filters" aria-label="Filtrer par catégorie">
           <button class="filter active" data-filter="all" type="button">Tout voir</button>
           <button class="filter" data-filter="fleurs" type="button">Fleurs</button>
           <button class="filter" data-filter="arbres" type="button">Arbres</button>
-          <button class="filter" data-filter="interieur" type="button">Plantes d’intérieur</button>
+          <button class="filter" data-filter="interieur" type="button">Intérieur</button>
         </div>
       </div>
       <p class="count" id="count" aria-live="polite"></p>
       <div class="grid" id="gallery"></div>
     </section>
   </main>
-  <footer>Fait avec soin pour les amoureux des plantes · Photos via <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a></footer>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photos de la plante">
+    <div class="modal-dialog">
+      <button class="close" id="close" type="button" aria-label="Fermer">×</button>
+      <button class="prev" id="prev" type="button" aria-label="Photo précédente">‹</button>
+      <img id="modalImage" src="" alt="">
+      <button class="next" id="next" type="button" aria-label="Photo suivante">›</button>
+      <div class="modal-caption" id="caption"></div>
+    </div>
+  </div>
+  <footer>Fait pour les amoureux des plantes · Photos via <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a></footer>
   <script>
     const plants = [
-      {fr:"Monstera", latin:"Monstera deliciosa", category:"interieur", label:"Plante d’intérieur", note:"Ses grandes feuilles découpées en font une incontournable des intérieurs.", image:"photo-1497250681960-ef046c08a56e"},
-      {fr:"Pivoine", latin:"Paeonia", category:"fleurs", label:"Fleur", note:"Généreuse et parfumée, elle fleurit au retour des beaux jours.", image:"photo-1490750967868-88aa4486c946"},
-      {fr:"Figuier lyre", latin:"Ficus lyrata", category:"interieur", label:"Plante d’intérieur", note:"Un feuillage sculptural qui apporte une belle présence à la pièce.", image:"photo-1501004318641-b39e6451bec6"},
-      {fr:"Tournesol", latin:"Helianthus annuus", category:"fleurs", label:"Fleur", note:"Cette grande fleur lumineuse suit le soleil et attire les pollinisateurs.", image:"photo-1470252649378-9c29740c9fa8"},
-      {fr:"Olivier", latin:"Olea europaea", category:"arbres", label:"Arbre", note:"Arbre emblématique du bassin méditerranéen, au feuillage argenté.", image:"photo-1472396961693-142e6e269027"},
-      {fr:"Lavande", latin:"Lavandula angustifolia", category:"fleurs", label:"Fleur", note:"Ses épis violets et son parfum évoquent les jardins du Sud.", image:"photo-1499002238440-d264edd596ec"},
-      {fr:"Cactus raquette", latin:"Opuntia ficus-indica", category:"interieur", label:"Plante d’intérieur", note:"Un cactus graphique adapté aux emplacements très ensoleillés.", image:"photo-1459411552884-841db9b3cc2a"},
-      {fr:"Érable du Japon", latin:"Acer palmatum", category:"arbres", label:"Arbre", note:"Ses feuilles finement découpées se parent de couleurs flamboyantes.", image:"photo-1476231682828-37e571bc172f"},
-      {fr:"Orchidée papillon", latin:"Phalaenopsis", category:"fleurs", label:"Fleur", note:"Une floraison élégante qui peut durer plusieurs semaines.", image:"photo-1508610048659-a06b669e3321"},
-      {fr:"Pothos", latin:"Epipremnum aureum", category:"interieur", label:"Plante d’intérieur", note:"Facile à vivre, il est apprécié pour ses longues tiges retombantes.", image:"photo-1509423350716-97f9360b4e09"},
-      {fr:"Coquelicot", latin:"Papaver rhoeas", category:"fleurs", label:"Fleur", note:"Sa corolle rouge fragile colore les champs et les prairies au printemps.", image:"photo-1494625927555-6ec4433b1571"},
-      {fr:"Fougère de Boston", latin:"Nephrolepis exaltata", category:"interieur", label:"Plante d’intérieur", note:"Son feuillage léger et abondant apporte une touche de fraîcheur.", image:"photo-1518531933037-91b2f5f229cc"}
+      {fr:"Monstera", latin:"Monstera deliciosa", category:"interieur", label:"Plante d’intérieur", note:"Ses grandes feuilles découpées apportent une présence tropicale.", images:["photo-1614594575810-7c8e2a9b7d53","photo-1509423350716-97f9360b4e09","photo-1497250681960-ef046c08a56e"]},
+      {fr:"Pivoine", latin:"Paeonia", category:"fleurs", label:"Fleur", note:"Généreuse et parfumée, elle annonce le retour des beaux jours.", images:["photo-1490750967868-88aa4486c946","photo-1497250681960-ef046c08a56e","photo-1497250681960-ef046c08a56e"]},
+      {fr:"Figuier lyre", latin:"Ficus lyrata", category:"interieur", label:"Plante d’intérieur", note:"Un feuillage sculptural idéal pour mettre une pièce en valeur.", images:["photo-1501004318641-b39e6451bec6","photo-1509423350716-97f9360b4e09","photo-1497250681960-ef046c08a56e"]},
+      {fr:"Tournesol", latin:"Helianthus annuus", category:"fleurs", label:"Fleur", note:"Cette grande fleur lumineuse attire le soleil et les pollinisateurs.", images:["photo-1470252649378-9c2d2b1c5c1b","photo-1470509037663-253afd7f0f51","photo-1505144808a1a4c9a25b5e8f7"]},
+      {fr:"Olivier", latin:"Olea europaea", category:"arbres", label:"Arbre", note:"Arbre méditerranéen au feuillage argenté et au port emblématique.", images:["photo-1472396961693-142e6e269027","photo-1504198453319-5ce911bafcde","photo-1448375240586-882707db888b"]},
+      {fr:"Lavande", latin:"Lavandula angustifolia", category:"fleurs", label:"Fleur", note:"Ses épis violets et son parfum évoquent les jardins du Sud.", images:["photo-1499002238440-d264edd596ec","photo-1469259943454-aa100abba749","photo-1501004318641-b39e6451bec6"]},
+      {fr:"Cactus raquette", latin:"Opuntia ficus-indica", category:"interieur", label:"Plante d’intérieur", note:"Une silhouette graphique adaptée aux lieux très ensoleillés.", images:["photo-1459411621453-7b03977f4bfc","photo-1509423350716-97f9360b4e09","photo-1485955900006-10f4d324d411"]},
+      {fr:"Érable du Japon", latin:"Acer palmatum", category:"arbres", label:"Arbre", note:"Ses feuilles finement découpées prennent des couleurs flamboyantes.", images:["photo-1476231682828-37e571bc172f","photo-1448375240586-882707db888b","photo-1500534314209-a25ddb2bd429"]},
+      {fr:"Orchidée papillon", latin:"Phalaenopsis", category:"fleurs", label:"Fleur", note:"Une floraison élégante qui peut durer plusieurs semaines.", images:["photo-1508610048659-a06b669e3321","photo-1497250681960-ef046c08a56e","photo-1490750967868-88aa4486c946"]},
+      {fr:"Pothos", latin:"Epipremnum aureum", category:"interieur", label:"Plante d’intérieur", note:"Facile à vivre, il forme de longues tiges retombantes.", images:["photo-1509423350716-97f9360b4e09","photo-1497250681960-ef046c08a56e","photo-1485955900006-10f4d324d411"]},
+      {fr:"Coquelicot", latin:"Papaver rhoeas", category:"fleurs", label:"Fleur", note:"Sa corolle rouge fragile colore les champs au printemps.", images:["photo-1494625927555-6ec4433b1d8a","photo-1490750967868-88aa4486c946","photo-1470509037663-253afd7f0f51"]},
+      {fr:"Fougère de Boston", latin:"Nephrolepis exaltata", category:"interieur", label:"Plante d’intérieur", note:"Son feuillage léger apporte une touche fraîche aux intérieurs.", images:["photo-1512428559087-560fa5ceab42","photo-1497250681960-ef046c08a56e","photo-1509423350716-97f9360b4e09"]}
     ];
-    const gallery=document.querySelector('#gallery'), search=document.querySelector('#search'), count=document.querySelector('#count');
-    let active='all';
-    function render(){
-      const term=search.value.trim().toLocaleLowerCase('fr');
-      const shown=plants.filter(p=>(active==='all'||p.category===active)&&(`${p.fr} ${p.latin} ${p.label}`.toLocaleLowerCase('fr').includes(term)));
-      count.textContent=`${shown.length} plante${shown.length===1?'':'s'} à découvrir`;
-      gallery.innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="photo"><img src="https://images.unsplash.com/${p.image}?auto=format&fit=crop&w=900&q=80" alt="Photo de ${p.fr}" loading="lazy"><span class="tag">${p.label}</span></div><div class="details"><h2>${p.fr}</h2><div class="latin">${p.latin}</div><div class="divider"></div><p class="description">${p.note}</p></div></article>`).join(''):'<p class="empty">Aucune plante ne correspond à votre recherche. Essayez un autre nom.</p>';
+    const gallery = document.querySelector('#gallery'), search = document.querySelector('#search'), count = document.querySelector('#count');
+    const modal = document.querySelector('#modal'), modalImage = document.querySelector('#modalImage'), caption = document.querySelector('#caption');
+    let active = 'all', currentPlant = null, currentImage = 0;
+    function photoUrl(id) { return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=82`; }
+    function render() {
+      const term = search.value.trim().toLocaleLowerCase('fr');
+      const shown = plants.filter(p => (active === 'all' || p.category === active) && `${p.fr} ${p.latin} ${p.label}`.toLocaleLowerCase('fr').includes(term));
+      count.textContent = `${shown.length} plante${shown.length === 1 ? '' : 's'} à découvrir`;
+      gallery.innerHTML = shown.map(p => `<article class="card"><button class="photo" type="button" aria-label="Voir plusieurs photos de ${p.fr}"><img src="${photoUrl(p.images[0])}" alt="Photo de ${p.fr}" loading="lazy"></button><div class="card-body"><span class="category">${p.label}</span><h2>${p.fr}</h2><p class="latin">${p.latin}</p><p class="note">${p.note}</p></div></article>`).join('');
+      gallery.querySelectorAll('.photo').forEach((button, index) => button.addEventListener('click', () => openModal(shown[index])));
     }
-    document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');button.classList.add('active');active=button.dataset.filter;render()}));
-    search.addEventListener('input',render);render();
+    function openModal(plant) { currentPlant = plant; currentImage = 0; showImage(); modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function showImage() { modalImage.src = photoUrl(currentPlant.images[currentImage]); modalImage.alt = `Photo ${currentImage + 1} de ${currentPlant.fr}`; caption.textContent = `${currentPlant.fr} · ${currentPlant.latin} — photo ${currentImage + 1}/${currentPlant.images.length}`; }
+    function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+    document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => { document.querySelector('.filter.active').classList.remove('active'); button.classList.add('active'); active = button.dataset.filter; render(); }));
+    search.addEventListener('input', render);
+    document.querySelector('#close').addEventListener('click', closeModal);
+    document.querySelector('#prev').addEventListener('click', () => { currentImage = (currentImage - 1 + currentPlant.images.length) % currentPlant.images.length; showImage(); });
+    document.querySelector('#next').addEventListener('click', () => { currentImage = (currentImage + 1) % currentPlant.images.length; showImage(); });
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (!modal.classList.contains('open')) return; if (event.key === 'Escape') closeModal(); if (event.key === 'ArrowLeft') document.querySelector('#prev').click(); if (event.key === 'ArrowRight') document.querySelector('#next').click(); });
+    render();
   </script>
 </body>
 </html>
